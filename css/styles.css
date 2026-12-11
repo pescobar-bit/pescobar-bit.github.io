@@ -272,12 +272,11 @@ nav li + li {
   margin: 0;
 }
 
-/* Mantiene la proporción de las imágenes de la galería y suaviza su ampliación. */
+/* Adapta el ancho de las imágenes a la tarjeta y conserva su proporción completa. */
 .gallery-item img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  height: auto;
   transition: transform 180ms ease;
 }
 
@@ -290,6 +289,31 @@ nav li + li {
 .contact-form {
   display: grid;
   gap: 20px;
+}
+
+.contact-details {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--green-light);
+}
+
+.contact-details p {
+  margin: 0 0 8px;
+}
+
+.contact-details ul {
+  margin: 0;
+}
+
+.contact-details a {
+  color: var(--green-dark);
+  font-weight: 650;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
 }
 
 /* Distribuye los elementos de cada grupo del formulario y dibuja su contorno. */
@@ -318,7 +342,8 @@ legend {
 
 /* Da formato coherente a los campos de texto y selectores del formulario. */
 .grup-input input,
-.grup-input select {
+.grup-input select,
+.grup-input textarea {
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
@@ -329,9 +354,14 @@ legend {
   font: inherit;
 }
 
+.grup-input textarea {
+  resize: vertical;
+}
+
 /* Señala visualmente el campo que tiene el foco y mejora su accesibilidad. */
 .grup-input input:focus,
-.grup-input select:focus {
+.grup-input select:focus,
+.grup-input textarea:focus {
   border-color: var(--green);
   outline: 3px solid rgb(36 92 67 / 15%);
 }
