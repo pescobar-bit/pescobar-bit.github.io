@@ -1,6 +1,6 @@
 # Portafolis personal de Pol Escobar Juarez
 
-Lloc web personal per presentar la meva formació, experiència, competències i projectes en desenvolupament d'aplicacions.
+Aquest projecte és el meu portafolis personal, creat amb HTML, CSS i JavaScript. Hi presento la meva formació, experiència, competències i projectes, amb un disseny adaptable a mòbils, tauletes i ordinadors.
 
 ## Accés
 
