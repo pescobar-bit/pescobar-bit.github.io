@@ -243,16 +243,19 @@ nav li + li {
   margin-top: 0;
 }
 
-/* Crea una cuadrícula de imágenes adaptable al ancho disponible. */
+/* Distribueix les targetes de la galeria amb Flexbox segons l'espai disponible. */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   gap: 16px;
   margin: 20px 0 30px;
 }
 
-/* Recorta el contenido que sobresalga de cada tarjeta de la galería. */
+/* Dona una amplada base flexible a cada targeta i manté el contingut dins les vores. */
 .gallery-item {
+  flex: 1 1 280px;
+  min-width: min(100%, 220px);
   overflow: hidden;
   border-radius: 12px;
   background: var(--green-light);
@@ -272,17 +275,59 @@ nav li + li {
   margin: 0;
 }
 
-/* Adapta el ancho de las imágenes a la tarjeta y conserva su proporción completa. */
+/* Adapta les imatges a la targeta sense retallar-les ni deformar-les. */
 .gallery-item img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 180ms ease;
+  transition: filter 180ms ease;
 }
 
-/* Amplía ligeramente la imagen de la galería al pasar el cursor sobre su enlace. */
-.gallery-item a:hover img {
-  transform: scale(1.04);
+/* Aplica un efecte suau en passar el cursor sense retallar la imatge. */
+.gallery-item:hover img {
+  filter: saturate(1.2);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.education-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.education-table caption {
+  padding: 0 0 12px;
+  color: var(--green-dark);
+  font-weight: 700;
+  text-align: left;
+}
+
+.education-table th,
+.education-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.education-table thead {
+  color: #fff;
+  background: var(--green);
+}
+
+.education-table tbody th {
+  font-weight: 600;
+}
+
+.education-table tbody tr:nth-child(even) {
+  background: var(--green-light);
+}
+
+.education-table tbody tr:hover {
+  background: #d3e4d7;
 }
 
 /* Organiza los campos del formulario en una columna con separación uniforme. */
@@ -309,6 +354,17 @@ nav li + li {
 .contact-details a {
   color: var(--green-dark);
   font-weight: 650;
+}
+
+.form-required-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-form .obligatori::after {
+  color: #a23832;
+  content: " *";
 }
 
 .contact-honeypot {
@@ -364,6 +420,12 @@ legend {
 .grup-input textarea:focus {
   border-color: var(--green);
   outline: 3px solid rgb(36 92 67 / 15%);
+}
+
+.grup-input input:user-invalid,
+.grup-input select:user-invalid,
+.grup-input textarea:user-invalid {
+  border-color: #a23832;
 }
 
 /* Ordena horizontalmente las opciones del formulario y permite que salten de línea. */
@@ -438,7 +500,18 @@ footer p {
   color:aliceblue
 }
 
-/* Adapta la distribución y los espacios para pantallas de hasta 680 píxeles. */
+/* Reorganitza la navegació i ajusta les targetes en tauletes. */
+@media (max-width: 768px) {
+  nav ul {
+    flex-wrap: wrap;
+  }
+
+  nav li {
+    flex: 1 1 30%;
+  }
+}
+
+/* Adapta la distribució i els espais per a pantalles de fins a 680 píxels. */
 @media (max-width: 680px) {
   /* Reduce el relleno de la cabecera en pantallas pequeñas. */
   .site-header-wrap {
@@ -479,5 +552,36 @@ footer p {
   /* Reduce el relleno interior de los artículos en pantallas pequeñas. */
   article {
     padding: 22px 18px;
+  }
+}
+
+/* Optimitza la capçalera, la taula i els espais en mòbils petits. */
+@media (max-width: 480px) {
+  .site-header-wrap {
+    gap: 16px;
+    padding: 18px 14px 28px;
+  }
+
+  .site-title-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .site-crest-header img {
+    width: 64px;
+    height: 64px;
+  }
+
+  body > section {
+    width: calc(100% - 20px);
+    margin: 12px auto;
+  }
+
+  article {
+    padding: 18px 14px;
+  }
+
+  .education-table th,
+  .education-table td {
+    padding: 9px 10px;
   }
 }
